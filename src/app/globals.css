@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+.north-pole-bg {
+  background-color: #f5efe4;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(230, 201, 141, 0.34), transparent 48%),
+    radial-gradient(ellipse at 88% 18%, rgba(166, 56, 64, 0.06), transparent 42%),
+    radial-gradient(ellipse at 82% 88%, rgba(213, 174, 101, 0.26), transparent 52%),
+    radial-gradient(ellipse at 20% 82%, rgba(23, 61, 50, 0.06), transparent 48%),
+    linear-gradient(165deg, #fff9ef 0%, #f5efe4 48%, #ede2cf 100%);
+  background-attachment: fixed;
+}
+
+.postcard-paper {
+  background-color: #fff9ef;
+  background-image:
+    radial-gradient(ellipse at top left, rgba(255, 255, 255, 0.8), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(213, 174, 101, 0.2), transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(73, 59, 50, 0.025) 0px,
+      rgba(73, 59, 50, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+.postal-border {
+  background: repeating-linear-gradient(
+    -45deg,
+    #a63840 0px,
+    #a63840 12px,
+    #fff9ef 12px,
+    #fff9ef 18px,
+    #d5ae65 18px,
+    #d5ae65 24px,
+    #fff9ef 24px,
+    #fff9ef 30px,
+    #173d32 30px,
+    #173d32 42px,
+    #fff9ef 42px,
+    #fff9ef 48px
+  );
+}
+
+@keyframes gentle-snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--snow-opacity, 0.72);
+  }
+  50% {
+    transform: translate3d(18px, 48vh, 0) rotate(90deg);
+  }
+  90% {
+    opacity: var(--snow-opacity, 0.65);
+  }
+  100% {
+    transform: translate3d(-12px, 106vh, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  position: fixed;
+  top: -6vh;
+  pointer-events: none;
+  user-select: none;
+  color: #8f5e12;
+  text-shadow:
+    0 1px 4px rgba(255, 249, 239, 0.95),
+    0 0 12px rgba(213, 174, 101, 0.65);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: gentle-snowfall var(--snow-duration, 18s) ease-in-out infinite;
+  animation-delay: var(--snow-delay, 0s);
+}
+
+@keyframes subtle-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.twinkle-star {
+  animation: subtle-twinkle 4.5s ease-in-out infinite;
+}
+
+@keyframes postcard-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.postcard-reveal {
+  animation: postcard-appear 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+    opacity: 0.18;
+    top: 12%;
+  }
+  .twinkle-star,
+  .postcard-reveal {
+    animation: none;
+  }
+}
